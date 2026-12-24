@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#e2efff">
+  <link rel="icon" type="image/png" href="./assets/sale-logo-BPaEr4kR.png">
+  <title>Admin Review · The Seforim Sale</title>
+  <script type="module" crossorigin src="./assets/index-CY29-9Kk.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-rQXMceB7.css">
+</head>
+<body>
+  <header class="topbar"><div class="frame">
+    <a class="brand" href="https://theseforimsale.com/">
+      <img src="./assets/sale-logo-BPaEr4kR.png" alt="The Seforim Sale at Yeshiva University">
+    </a>
+  </div></header>
+  <div class="hero"><div class="frame intro admin-intro">
+    <div><h1>Photo review</h1><p>Review cover photos before they go to Shopify.</p></div>
+    <button class="secondary" id="logout" type="button" hidden>Sign out</button>
+  </div></div>
+  <main class="frame review-layout">
+    <div class="alert" id="setup" role="status" hidden></div>
+    <form class="panel flow login" id="login" hidden>
+      <h2>Admin access</h2>
+      <div class="field"><label for="admin-code">Admin access code</label>
+        <input id="admin-code" type="password" autocomplete="off" required>
+      </div>
+      <button type="submit" class="primary">Open review queue</button>
+      <p class="feedback" id="login-message" role="status"></p>
+    </form>
+    <div id="workspace" class="admin-workspace" hidden>
+      <section class="dashboard" aria-label="Progress">
+        <div class="stat panel"><strong id="needs-review">0</strong><span>Waiting for review</span></div>
+        <div class="stat panel"><strong id="needs-cover">0</strong><span>Products needing a photo</span></div>
+        <div class="stat panel"><strong id="coverage">0 / 0</strong><span>Products with a photo</span></div>
+      </section>
+      <div class="admin-columns">
+        <section class="panel queue" aria-labelledby="queue-title">
+          <div class="section-heading">
+            <div><h2 id="queue-title">Submissions</h2><p>Photos grouped by label barcode.</p></div>
+            <button class="secondary small" type="button" id="refresh">Refresh</button>
+          </div>
+          <div class="queue-controls">
+            <label class="visually-hidden" for="group">Submission status</label>
+            <select id="group">
+              <option value="review">Review queue</option>
+              <option value="approved">Published</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <form id="search" class="inline-control">
+              <label class="visually-hidden" for="query">Search submissions</label>
+              <input id="query" type="search" placeholder="Title, barcode or staff member">
+              <button class="secondary" type="submit">Search</button>
+            </form>
+          </div>
+          <p id="queue-message" class="feedback" role="status"></p>
+          <div id="submissions"></div>
+          <button id="more" class="secondary" type="button" hidden>Load more</button>
+        </section>
+        <aside class="admin-tools">
+          <section class="panel flow">
+            <h2>Product workbook</h2>
+            <p id="source-summary" class="hint">No workbook imported yet.</p>
+            <form id="import-form" class="flow">
+              <div class="field">
+                <label for="workbook">Choose an Excel or CSV file</label>
+                <input id="workbook" type="file" accept=".xlsx,.csv">
+              </div>
+              <div class="field" id="sheet-field" hidden>
+                <label for="sheet">Worksheet</label>
+                <select id="sheet"></select>
+              </div>
+              <button id="import-button" class="primary" type="submit" disabled>Import workbook</button>
+            </form>
+            <p class="feedback" id="import-message" role="status"></p>
+            <a class="nav-link" href="./workbook-template.xlsx" download>Download Excel template</a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="frame footer">The Seforim Sale <span>Photo Operations</span></footer>
+</body>
+</html>
