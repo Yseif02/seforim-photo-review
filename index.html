@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#e2efff">
   <link rel="icon" type="image/png" href="./assets/sale-logo-BPaEr4kR.png">
   <title>Admin Review · The Seforim Sale</title>
-  <script type="module" crossorigin src="./assets/index-CY29-9Kk.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-rQXMceB7.css">
+  <script type="module" crossorigin src="./assets/index-DN1nM_aj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DSZ9yV7O.css">
 </head>
 <body>
   <header class="topbar"><div class="frame">
@@ -17,7 +17,7 @@
     </a>
   </div></header>
   <div class="hero"><div class="frame intro admin-intro">
-    <div><h1>Photo review</h1><p>Review cover photos before they go to Shopify.</p></div>
+    <div><h1>Photo review</h1><p>Review cover photos and record staff credit.</p></div>
     <button class="secondary" id="logout" type="button" hidden>Sign out</button>
   </div></div>
   <main class="frame review-layout">
@@ -39,14 +39,14 @@
       <div class="admin-columns">
         <section class="panel queue" aria-labelledby="queue-title">
           <div class="section-heading">
-            <div><h2 id="queue-title">Submissions</h2><p>Photos grouped by label barcode.</p></div>
+            <div><h2 id="queue-title">Submissions</h2><p>Photos grouped by listing. Scroll to compare submissions.</p></div>
             <button class="secondary small" type="button" id="refresh">Refresh</button>
           </div>
           <div class="queue-controls">
             <label class="visually-hidden" for="group">Submission status</label>
             <select id="group">
               <option value="review">Review queue</option>
-              <option value="approved">Published</option>
+              <option value="approved">Approved</option>
               <option value="rejected">Rejected</option>
             </select>
             <form id="search" class="inline-control">
@@ -56,6 +56,7 @@
             </form>
           </div>
           <p id="queue-message" class="feedback" role="status"></p>
+          <p id="decision-message" class="feedback" role="status" tabindex="-1"></p>
           <div id="submissions"></div>
           <button id="more" class="secondary" type="button" hidden>Load more</button>
         </section>
