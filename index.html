@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#e2efff">
   <link rel="icon" type="image/png" href="./assets/sale-logo-BPaEr4kR.png">
   <title>Admin Review · The Seforim Sale</title>
-  <script type="module" crossorigin src="./assets/index-B0GzO0_H.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BI1sHHrn.css">
+  <script type="module" crossorigin src="./assets/index-B_TlIina.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DzTU7q_Q.css">
 </head>
 <body>
   <header class="topbar"><div class="frame">
@@ -18,13 +18,16 @@
   </div></header>
   <div class="hero"><div class="frame intro admin-intro">
     <div><h1>Photo review</h1><p>Review cover photos and record staff credit.</p></div>
-    <button class="secondary" id="logout" type="button" hidden>Sign out</button>
+    <nav class="actions" aria-label="Admin pages">
+      <button class="secondary" id="open-settings" type="button" hidden>Settings</button>
+      <button class="secondary" id="logout" type="button" hidden>Sign out</button>
+    </nav>
   </div></div>
   <main class="frame review-layout">
     <div class="alert" id="setup" role="status" hidden></div>
     <form class="panel flow login" id="login" hidden>
       <h2>Admin access</h2>
-      <div class="field"><label for="admin-code">Admin access code</label>
+      <div class="field"><label for="admin-code">Admin access key</label>
         <input id="admin-code" type="password" autocomplete="off" required>
       </div>
       <button type="submit" class="primary">Open review queue</button>
@@ -81,6 +84,50 @@
         </aside>
       </div>
     </div>
+    <section id="settings" class="admin-workspace settings" aria-labelledby="settings-title" hidden>
+      <div class="section-heading">
+        <div><h2 id="settings-title" tabindex="-1">Settings</h2><p id="access-identity"></p></div>
+        <button class="secondary" id="close-settings" type="button">Back to review</button>
+      </div>
+      <p id="access-message" class="feedback" role="status"></p>
+      <section class="panel flow" id="own-key" hidden>
+        <h3>Your access key</h3>
+        <button class="secondary" type="button" id="generate-key">Generate replacement key</button>
+        <form class="flow" id="rotate-key" hidden>
+          <p class="hint" id="rotation-instructions">Save this key before activating it. Activation disables your current key.</p>
+          <div class="field">
+            <label for="replacement-key">Replacement key</label>
+            <input id="replacement-key" class="code" readonly autocomplete="off" spellcheck="false">
+          </div>
+          <div class="actions">
+            <button class="secondary" id="copy-replacement" type="button">Copy key</button>
+            <button class="primary" id="activate-key" type="submit">Activate new key</button>
+          </div>
+        </form>
+        <p id="rotation-message" class="feedback" role="status"></p>
+      </section>
+      <section class="panel flow" id="reviewer-keys" hidden>
+        <h3>Reviewer keys</h3>
+        <p class="hint">Reviewer keys can approve and publish photos. Only the owner can issue or revoke them.</p>
+        <form class="flow" id="create-key">
+          <div class="field">
+            <label for="reviewer-name">Reviewer name</label>
+            <input id="reviewer-name" maxlength="100" required>
+          </div>
+          <button class="primary" type="submit">Create reviewer key</button>
+        </form>
+        <div class="flow" id="issued-key" hidden>
+          <div class="field">
+            <label for="new-reviewer-key">New reviewer key</label>
+            <input id="new-reviewer-key" class="code" readonly autocomplete="off" spellcheck="false">
+          </div>
+          <p class="hint">Copy this key now. It’s shown only once.</p>
+          <button class="secondary" type="button" id="copy-issued">Copy reviewer key</button>
+        </div>
+        <p id="reviewer-message" class="feedback" role="status"></p>
+        <ul class="key-list" id="key-list" aria-label="Active reviewer keys"></ul>
+      </section>
+    </section>
   </main>
   <footer class="frame footer">The Seforim Sale <span>Photo Operations</span></footer>
 </body>
