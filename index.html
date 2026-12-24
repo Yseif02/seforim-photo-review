@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#e2efff">
   <link rel="icon" type="image/png" href="./assets/sale-logo-BPaEr4kR.png">
   <title>Admin Review · The Seforim Sale</title>
-  <script type="module" crossorigin src="./assets/index-DN1nM_aj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DSZ9yV7O.css">
+  <script type="module" crossorigin src="./assets/index-BsS9Q-nj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BI1sHHrn.css">
 </head>
 <body>
   <header class="topbar"><div class="frame">
@@ -33,10 +33,10 @@
     <div id="workspace" class="admin-workspace" hidden>
       <section class="dashboard" aria-label="Progress">
         <div class="stat panel"><strong id="needs-review">0</strong><span>Waiting for review</span></div>
-        <div class="stat panel"><strong id="needs-cover">0</strong><span>Products needing a photo</span></div>
-        <div class="stat panel"><strong id="coverage">0 / 0</strong><span>Products with a photo</span></div>
+        <div class="stat panel" id="needs-cover-stat"><strong id="needs-cover">0</strong><span>Products needing a photo</span></div>
+        <div class="stat panel" id="coverage-stat"><strong id="coverage">0 / 0</strong><span>Products with a photo</span></div>
       </section>
-      <div class="admin-columns">
+      <div class="admin-columns" id="admin-columns">
         <section class="panel queue" aria-labelledby="queue-title">
           <div class="section-heading">
             <div><h2 id="queue-title">Submissions</h2><p>Photos grouped by listing. Scroll to compare submissions.</p></div>
@@ -60,7 +60,7 @@
           <div id="submissions"></div>
           <button id="more" class="secondary" type="button" hidden>Load more</button>
         </section>
-        <aside class="admin-tools">
+        <aside class="admin-tools" id="workbook-tools">
           <section class="panel flow">
             <h2>Product workbook</h2>
             <p id="source-summary" class="hint">No workbook imported yet.</p>
