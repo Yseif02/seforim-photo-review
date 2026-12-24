@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#e2efff">
   <link rel="icon" type="image/png" href="./assets/sale-logo-BPaEr4kR.png">
   <title>Admin Review · The Seforim Sale</title>
-  <script type="module" crossorigin src="./assets/index-B_TlIina.js"></script>
+  <script type="module" crossorigin src="./assets/index-Cd-xRymO.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DzTU7q_Q.css">
 </head>
 <body>
@@ -27,8 +27,8 @@
     <div class="alert" id="setup" role="status" hidden></div>
     <form class="panel flow login" id="login" hidden>
       <h2>Admin access</h2>
-      <div class="field"><label for="admin-code">Admin access key</label>
-        <input id="admin-code" type="password" autocomplete="off" required>
+      <div class="field"><label for="admin-code">Password</label>
+        <input id="admin-code" type="password" autocomplete="current-password" required>
       </div>
       <button type="submit" class="primary">Open review queue</button>
       <p class="feedback" id="login-message" role="status"></p>
@@ -91,41 +91,41 @@
       </div>
       <p id="access-message" class="feedback" role="status"></p>
       <section class="panel flow" id="own-key" hidden>
-        <h3>Your access key</h3>
-        <button class="secondary" type="button" id="generate-key">Generate replacement key</button>
-        <form class="flow" id="rotate-key" hidden>
-          <p class="hint" id="rotation-instructions">Save this key before activating it. Activation disables your current key.</p>
+        <h3>Change your password</h3>
+        <form class="flow" id="rotate-key">
+          <p class="hint">Use a unique passphrase of at least 15 characters.</p>
           <div class="field">
-            <label for="replacement-key">Replacement key</label>
-            <input id="replacement-key" class="code" readonly autocomplete="off" spellcheck="false">
+            <label for="replacement-key">New password</label>
+            <input id="replacement-key" type="password" autocomplete="new-password" minlength="15" maxlength="128" required>
           </div>
-          <div class="actions">
-            <button class="secondary" id="copy-replacement" type="button">Copy key</button>
-            <button class="primary" id="activate-key" type="submit">Activate new key</button>
+          <div class="field">
+            <label for="confirm-password">Confirm new password</label>
+            <input id="confirm-password" type="password" autocomplete="new-password" minlength="15" maxlength="128" required>
           </div>
+          <button class="primary" id="activate-key" type="submit">Change password</button>
         </form>
         <p id="rotation-message" class="feedback" role="status"></p>
       </section>
       <section class="panel flow" id="reviewer-keys" hidden>
-        <h3>Reviewer keys</h3>
-        <p class="hint">Reviewer keys can approve and publish photos. Only the owner can issue or revoke them.</p>
+        <h3>Reviewer access</h3>
+        <p class="hint">Reviewers can approve and publish photos. Only the owner can add or revoke reviewer access.</p>
         <form class="flow" id="create-key">
           <div class="field">
             <label for="reviewer-name">Reviewer name</label>
             <input id="reviewer-name" maxlength="100" required>
           </div>
-          <button class="primary" type="submit">Create reviewer key</button>
-        </form>
-        <div class="flow" id="issued-key" hidden>
           <div class="field">
-            <label for="new-reviewer-key">New reviewer key</label>
-            <input id="new-reviewer-key" class="code" readonly autocomplete="off" spellcheck="false">
+            <label for="reviewer-password">Temporary password</label>
+            <input id="reviewer-password" type="password" autocomplete="new-password" minlength="15" maxlength="128" required>
+            <label class="photo-select" for="show-reviewer-password">
+              <input id="show-reviewer-password" type="checkbox"> Show password
+            </label>
+            <p class="hint">Save this password before adding the reviewer. They can change it after signing in.</p>
           </div>
-          <p class="hint">Copy this key now. It’s shown only once.</p>
-          <button class="secondary" type="button" id="copy-issued">Copy reviewer key</button>
-        </div>
+          <button class="primary" type="submit">Add reviewer</button>
+        </form>
         <p id="reviewer-message" class="feedback" role="status"></p>
-        <ul class="key-list" id="key-list" aria-label="Active reviewer keys"></ul>
+        <ul class="key-list" id="key-list" aria-label="Active reviewers"></ul>
       </section>
     </section>
   </main>
